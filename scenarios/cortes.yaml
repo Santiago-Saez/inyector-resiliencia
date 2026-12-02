@@ -1,0 +1,14 @@
+# E3: corte a mitad de respuesta (25%) + truncados (25%) sobre payload grande.
+listen_host: "127.0.0.1"
+listen_port: 8080
+upstream_host: "127.0.0.1"
+upstream_port: 8001
+admin_port: 8081
+seed: 99
+retry_window_s: 15.0
+faults:
+  latency: {enabled: false}
+  error_rate: {enabled: false}
+  abort: {enabled: true, rate: 0.25, after_bytes: 2000}
+  truncate: {enabled: true, rate: 0.25, keep_bytes: 500}
+  bandwidth: {enabled: false}

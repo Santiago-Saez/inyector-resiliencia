@@ -1,0 +1,14 @@
+# E2: 30% de 503. Expone reintentos sin idempotencia en POST /orders.
+listen_host: "127.0.0.1"
+listen_port: 8080
+upstream_host: "127.0.0.1"
+upstream_port: 8001
+admin_port: 8081
+seed: 1234
+retry_window_s: 15.0
+faults:
+  latency: {enabled: false}
+  error_rate: {enabled: true, rate: 0.30, codes: [503]}
+  abort: {enabled: false}
+  truncate: {enabled: false}
+  bandwidth: {enabled: false}

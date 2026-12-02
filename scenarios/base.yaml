@@ -1,0 +1,14 @@
+# Escenario base: sin fallos (control). Semilla fija => reproducible.
+listen_host: "127.0.0.1"
+listen_port: 8080
+upstream_host: "127.0.0.1"
+upstream_port: 8001
+admin_port: 8081
+seed: 42
+retry_window_s: 15.0
+faults:
+  latency: {enabled: false}
+  error_rate: {enabled: false}
+  abort: {enabled: false}
+  truncate: {enabled: false}
+  bandwidth: {enabled: false}

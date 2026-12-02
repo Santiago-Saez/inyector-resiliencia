@@ -1,0 +1,14 @@
+# E1: latencia uniforme 200-1500 ms. Cliente con timeout=1s => timeouts + reintentos.
+listen_host: "127.0.0.1"
+listen_port: 8080
+upstream_host: "127.0.0.1"
+upstream_port: 8001
+admin_port: 8081
+seed: 7
+retry_window_s: 15.0
+faults:
+  latency: {enabled: true, distribution: uniform, min_ms: 200, max_ms: 1500}
+  error_rate: {enabled: false}
+  abort: {enabled: false}
+  truncate: {enabled: false}
+  bandwidth: {enabled: false}
